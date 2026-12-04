@@ -47,20 +47,62 @@
       </article>
     </section>
 
-    <section class="memories section">
-      <div class="section-heading">
-        <p class="section-kicker">NUESTROS RECUERDOS</p>
-        <h2>Momentos que se quedaron</h2>
+    <section class="memories section" id="historia">
+      <div class="story-wrap">
+        <div class="story-progress">
+          <p id="progressLabel">Recuerdo 1 de 22</p>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+        </div>
+
+        <article class="story-page" id="storyPage" aria-live="polite">
+          <div class="paper-tape tape-top" aria-hidden="true"></div>
+          <span class="doodle doodle-left" aria-hidden="true">♡</span>
+          <span class="doodle doodle-right" aria-hidden="true">✦</span>
+
+          <figure class="story-photo-wrap">
+            <img id="storyPhoto" class="story-photo" alt="" loading="eager" decoding="async">
+            <figcaption class="photo-caption" id="photoCaption"></figcaption>
+          </figure>
+
+          <div class="story-copy">
+            <p class="story-note" id="storyText"></p>
+          </div>
+        </article>
+
+        <nav class="story-nav" aria-label="Navegación de recuerdos">
+          <button class="nav-button nav-previous" id="previousMemory" type="button">
+            <span aria-hidden="true">←</span> Anterior
+          </button>
+          <button class="nav-button nav-next" id="nextMemory" type="button">
+            Siguiente recuerdo <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+
+        <section class="final-collage" id="finalCollage" aria-label="Collage final" hidden>
+          <div class="collage-heading">
+            <span aria-hidden="true">✿　♡　✦</span>
+            <p>Todos estos momentos</p>
+            <h2>me llevaron<br>a <em>ti</em></h2>
+          </div>
+          <div class="collage-grid" id="collageGrid"></div>
+          <div class="final-message">
+            <span aria-hidden="true">“</span>
+            <p>Y si pudiera volver a vivir todos estos momentos, volvería a elegirte como mi amiga una y mil veces.</p>
+            <strong>Para siempre <span>♡</span></strong>
+          </div>
+          <button class="nav-button nav-replay" id="replayStory" type="button">← Volver a empezar</button>
+        </section>
       </div>
-      <div class="gallery" id="gallery" aria-label="Galería de recuerdos"></div>
     </section>
 
-    <section class="finale section">
+    <section class="finale section" id="finale">
       <div class="finale-card">
         <span class="finale-star" aria-hidden="true">✦</span>
         <p class="eyebrow">Y QUE VENGAN MUCHOS MÁS</p>
         <h2>Brindemos por<br><em>ti</em></h2>
-        <p>Porque merece ser celebrada hoy y siempre.</p>
+        <p>Porque mereces ser celebrada hoy y siempre.</p>
       </div>
     </section>
   </main>
@@ -69,11 +111,6 @@
     <span class="music-icon" aria-hidden="true">♪</span>
     <span id="musicLabel">Música</span>
   </button>
-
-  <dialog class="photo-dialog" id="photoDialog">
-    <button class="dialog-close" id="dialogClose" type="button" aria-label="Cerrar fotografía">×</button>
-    <img id="dialogImage" alt="">
-  </dialog>
 
   <script src="script.js" defer></script>
 </body>
