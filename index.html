@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140a24">
+  <meta name="description" content="Una sorpresa llena de recuerdos">
+  <title>Para ti, Eri ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-sparkles" aria-hidden="true">✦　·　✧　　·　✦</div>
+      <p class="eyebrow">HOY ES TU DÍA</p>
+      <h1>Feliz cumpleaños,<br><em>Eri</em></h1>
+      <p class="hero-copy">Hoy celebramos a una persona increíble, con una historia llena de momentos que merecen ser recordados.</p>
+
+      <button class="open-button" id="openSurprise" type="button" aria-label="Abrir la sorpresa">
+        <span>Abrir sorpresa</span>
+        <span class="button-arrow" aria-hidden="true">↓</span>
+      </button>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <section class="letter section" id="recuerdo">
+      <div class="section-heading">
+        <p class="section-kicker">PARA UNA PERSONA ESPECIAL</p>
+        <h2>Un pedacito de felicidad</h2>
+      </div>
+      <article class="letter-card">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p>Que este nuevo capítulo llegue lleno de sueños cumplidos, abrazos sinceros y momentos que se vuelvan recuerdos inolvidables.</p>
+        <p>Gracias por todas las sonrisas, las aventuras y todo lo bonito que compartimos.</p>
+        <div class="signature">Con mucho cariño <span>♡</span></div>
+      </article>
+    </section>
+
+    <section class="memories section">
+      <div class="section-heading">
+        <p class="section-kicker">NUESTROS RECUERDOS</p>
+        <h2>Momentos que se quedaron</h2>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Galería de recuerdos"></div>
+    </section>
+
+    <section class="finale section">
+      <div class="finale-card">
+        <span class="finale-star" aria-hidden="true">✦</span>
+        <p class="eyebrow">Y QUE VENGAN MUCHOS MÁS</p>
+        <h2>Brindemos por<br><em>ti</em></h2>
+        <p>Porque merece ser celebrada hoy y siempre.</p>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-button" id="musicButton" type="button" aria-label="Activar música" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span id="musicLabel">Música</span>
+  </button>
+
+  <dialog class="photo-dialog" id="photoDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Cerrar fotografía">×</button>
+    <img id="dialogImage" alt="">
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
