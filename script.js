@@ -6,7 +6,7 @@ const memories = [
   { text: 'Nuestra amistad empezó con pequeñas conversaciones que sin saberlo estaban construyendo algo muy especial.', caption: 'Donde empezó todo' },
   { text: 'Cada salida contigo guarda una dosis de risas, confianza y momentos que siempre quiero repetir.', caption: 'Un día para recordar' },
   { text: 'Eres de esas personas que hacen sentir ligera la vida incluso en los días complicados.', caption: 'Tu buena energía' },
-  { text: 'Esta foto guarda una de esas aventuras que solo con contarlas ya nos hacen sonreír.', caption: 'Nuestra aventura' },
+  { text: 'Extraño mucho pasar tiempo contigo, compartir momentos, reírnos y disfrutar de tu compañía. Espero que nunca nos falten esos momentos tan bonitos.', caption: 'Extraño tus momentos' },
   { text: 'Gracias por estar, escuchar y hacerme sentir acompañada sin tener que explicar demasiado.', caption: 'Presencia sincera' },
   { text: 'Los momentos simples contigo se volvieron mis recuerdos favoritos.', caption: 'Lo cotidiano contigo' },
   { text: 'Adoro que una conversación cualquiera pueda convertirse en una anécdota que guardamos para siempre.', caption: 'Risas compartidas' },
@@ -37,8 +37,6 @@ const previousMemory = document.querySelector('#previousMemory');
 const nextMemory = document.querySelector('#nextMemory');
 const storyNav = document.querySelector('.story-nav');
 const storyProgress = document.querySelector('.story-progress');
-const finalCollage = document.querySelector('#finalCollage');
-const collageGrid = document.querySelector('#collageGrid');
 
 let currentMemory = 0;
 let isTransitioning = false;
@@ -56,6 +54,13 @@ function showMemory(index, direction = 1) {
   progressBar.style.width = `${fraction}%`;
 
   previousMemory.disabled = index === 0;
+
+  if (index === memories.length - 1) {
+    nextMemory.innerHTML = 'Finalizar historia <span aria-hidden="true">♡</span>';
+  } else {
+    nextMemory.innerHTML = 'Siguiente recuerdo <span aria-hidden="true">→</span>';
+  }
+
   storyPage.classList.remove('page-enter', 'page-enter-back');
   void storyPage.offsetWidth;
   storyPage.classList.add(direction > 0 ? 'page-enter' : 'page-enter-back');
@@ -75,7 +80,10 @@ function goToMemory(direction) {
       if (currentMemory < memories.length - 1) {
         showMemory(currentMemory + 1);
       } else {
-        showFinalCollage();
+        storyPage.hidden = true;
+        storyNav.hidden = true;
+        storyProgress.hidden = true;
+        document.querySelector('#finale').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } else {
       showMemory(currentMemory - 1, -1);
@@ -84,47 +92,10 @@ function goToMemory(direction) {
   }, 320);
 }
 
-function buildCollage() {
-  collageGrid.innerHTML = '';
-  photos.forEach((src, index) => {
-    const item = document.createElement('figure');
-    item.className = `collage-item collage-item-${(index % 8) + 1}`;
-    item.style.setProperty('--delay', `${index * 55}ms`);
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = `Recuerdo ${index + 1}`;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    item.appendChild(img);
-    collageGrid.appendChild(item);
-  });
-}
-
-function showFinalCollage() {
-  storyPage.hidden = true;
-  storyNav.hidden = true;
-  storyProgress.hidden = true;
-  finalCollage.hidden = false;
-  finalCollage.classList.remove('collage-enter');
-  void finalCollage.offsetWidth;
-  finalCollage.classList.add('collage-enter');
-  finalCollage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 nextMemory.addEventListener('click', () => goToMemory(1));
 previousMemory.addEventListener('click', () => goToMemory(-1));
 
-document.querySelector('#replayStory').addEventListener('click', () => {
-  finalCollage.hidden = true;
-  storyPage.hidden = false;
-  storyNav.hidden = false;
-  storyProgress.hidden = false;
-  showMemory(0);
-  document.querySelector('#historia').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
 showMemory(0);
-buildCollage();
 
 document.querySelector('#openSurprise').addEventListener('click', async () => {
   document.querySelector('#historia').scrollIntoView({ behavior: 'smooth', block: 'start' });
